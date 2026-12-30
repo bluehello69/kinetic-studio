@@ -83,12 +83,12 @@ async function openMedia(f){
   W=[];hist=[];sel=null;showWords();
   $$("[data-name]").forEach(n=>n.textContent=m.name);
   const put=(i,t)=>$("#i-"+i).textContent=t;
-  put("res",v?m.w+" × "+m.h:"Audio only");put("fps",v?(Math.round(m.fps*100)/100)+" fps":"—");put("cod",v?NAMES[m.cod]||m.cod||"Unknown":"—");put("bit",(m.bit/1e6).toFixed(1)+" Mbps");put("dur",tc(m.dur));put("size",mb(m.size));
+  put("res",v?m.w+" × "+m.h:"Audio only");put("fps",v?(Math.round(m.fps*100)/100)+" fps":"—");put("cod",v?NAMES[m.cod]||m.cod||"Unknown":(m.acod?m.acod.toUpperCase():"Audio"));put("bit",(m.bit/1e6).toFixed(1)+" Mbps");put("dur",tc(m.dur));put("size",mb(m.size));
   const bad=v&&!m.vok;
-  $("#i-note").textContent=bad?"This browser cannot decode this video codec. Export it from your camera or editor as H.264, or try Safari for ProRes and HEVC.":v?"Ready to process. Files stay on your computer.":"This file has no video. You can transcribe it and cut the audio.";
-  $("#compress").disabled=!v||bad;$("#extract").disabled=!m.aok;$("#transcribe").disabled=!m.aok;
+  $("#i-note").textContent=bad?"This browser cannot decode this video codec. Export it from your camera or editor as H.264, or try Safari for ProRes and HEVC.":v?"Ready to process. Files stay on your computer.":"Audio file loaded. You can convert it to M4A here or transcribe and cut it in Transcript Clipper.";
+  $("#compress").disabled=!v||bad;$("#extract").disabled=!m.aok;$("#extract").textContent=v?"Extract Audio Only":"Convert / Compress Audio (M4A)";$("#transcribe").disabled=!m.aok;
   for(const id of["#v1","#v2"])$(id).src=m.url;
-  $("#v1").hidden=false;$("#c-empty").hidden=true;
+  $("#v1").hidden=false;$("#v1").style.height=v?"":"54px";$("#v1").style.width=v?"":"100%";$("#v1").style.background=v?"":"var(--card)";$("#c-empty").hidden=true;
   $("#t-empty").hidden=!!v;$("#g").hidden=!v;for(const id of["#t-play","#t-4s","#t-render"])$(id).disabled=!v||bad;
   ["#r-raw","#r-clip","#r-tune"].forEach(r=>$(r).replaceChildren());
   $("#words").replaceChildren(el("small",{textContent:m.aok?"Click Transcribe to get the words. The first time, it loads an 85 MB speech engine.":"This file has no audio that can be read."}));
@@ -111,7 +111,7 @@ function plan(){
   const src=M.bit*(k*k<1?Math.max(.3,k*1.1):1);b=Math.max(2e5,Math.min(b,src));
   return{w,h,cod,b:Math.round(b),sp,copy:$("#p-aud").value==="copy"};
 }
-function estimate(){$("#p-crfv").textContent=$("#p-crf").value;if(!M||!M.v){$("#p-est").textContent="—";return}const p=plan(),s=(p.b+(M.a?192e3:0))*M.dur/8;$("#p-est").textContent="about "+mb(s)+" ("+(s<M.size?Math.round((1-s/M.size)*100)+"% smaller":"no saving at this quality")+")"}
+function estimate(){$("#p-crfv").textContent=$("#p-crf").value;if(!M){$("#p-est").textContent="—";return}if(!M.v){const s=192e3*M.dur/8;$("#p-est").textContent=M.a?"about "+mb(s)+" (M4A 192 kbps)":"—";return}const p=plan(),s=(p.b+(M.a?192e3:0))*M.dur/8;$("#p-est").textContent="about "+mb(s)+" ("+(s<M.size?Math.round((1-s/M.size)*100)+"% smaller":"no saving at this quality")+")"}
 $$("#s-raw select,#s-raw input").forEach(e=>e.oninput=estimate);
 async function convert(say,signal,ext,type,format,opts){
   const out=await sink(ext,type),inp=input(M.file),conv=await MB.Conversion.init({input:inp,output:new MB.Output({format,target:out.target}),tracks:"primary",showWarnings:false,...opts});
