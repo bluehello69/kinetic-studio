@@ -150,7 +150,7 @@ section:not([hidden]){display:flex;min-height:80vh}
       <div id="r-raw"></div>
     </div>
     <div class="panel">
-      <h2>2. Processing Parameters (Video Only)</h2>
+      <h2>2. Processing Parameters (Video &amp; Audio)</h2>
       <label class="f"><b>Resolution</b><select id="p-res"><option value="0">Keep Original (e.g., 4K / 2160p) — Recommended</option><option value="1080">Downscale to 1080p (Full HD)</option><option value="720">Downscale to 720p</option></select></label>
       <label class="f"><b>Video Codec</b><select id="p-cod"><option value="avc">H.264 — Universal compatibility (Descript)</option><option value="hevc">H.265 / HEVC — ~40% smaller at same quality</option></select></label>
       <label class="f"><b>Quality (CRF: <span id="p-crfv">21</span>)</b><input type="range" id="p-crf" min="14" max="32" value="21"><small>Lower = sharper and larger (18 = near lossless, 21 = crisp default, 25 = compact).</small></label>
@@ -170,7 +170,7 @@ section:not([hidden]){display:flex;min-height:80vh}
     <div class="stage"><button class="empty" data-pick id="c-empty">Select a file, or drop one here</button><video id="v1" controls playsinline hidden></video><label class="chk"><input type="checkbox" id="skip" checked> Skip cut words during preview</label></div>
     <div class="panel">
       <div class="row"><button id="cut" disabled>Cut Selected</button><button id="keep" disabled>Restore Selected</button><button id="undo" disabled>Undo</button><small>Click a word to jump. Shift+click to select a range. Double-click to fix a word.</small></div>
-      <div id="words"><small>Select a video and click Transcribe.</small></div>
+      <div id="words"><small>Select a video or audio file and click Transcribe.</small></div>
       <div id="r-clip"></div>
     </div>
   </div>
