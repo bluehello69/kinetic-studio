@@ -22,13 +22,13 @@ When you open Kinetic Studio, you land directly on the **Guide** page and naviga
 - **Local Storage (OPFS Vault):** Every video or audio file you drop or add (`+ Add Files`) is stored locally in browser OPFS (`ks-vault`). Search by filename, click any file to load it into the editor, or remove it to free space.
 
 ### 4. Left Vertical Tool Rail
-- `📁 Project` — Toggle the Project Files & OPFS drawer.
-- `❓ Guide` — Open the in-app Quick Guide & Sidebar Reference.
-- `📦 Ingest` — Open Raw Ingest (compress MP4 or extract M4A audio).
-- `📝 Transcript` — Open the Transcript Clipper (word-level cutting + `.srt` / `.xml` export).
-- `🎙️ Script` — Open Script & Voiceover.
-- `🎛️ Editor` — Jump to the Kinetic Canvas & Timeline.
-- `🎨 Color` — Open Color & Mix (`.cube` LUTs, 3-band EQ, compressor, fades).
+- `Project` — Toggle the Project Files & OPFS drawer.
+- `Guide` — Open the in-app Quick Guide & Sidebar Reference.
+- `Ingest` — Open Raw Ingest (compress MP4 or extract M4A audio).
+- `Transcript` — Open the Transcript Clipper (word-level cutting + `.srt` / `.xml` export).
+- `Script` — Open Script & Voiceover.
+- `Editor` — Jump to the Kinetic Canvas & Timeline.
+- `Color` — Open Color & Mix (`.cube` LUTs, 3-band EQ, compressor, fades).
 
 ---
 

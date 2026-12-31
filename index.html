@@ -60,8 +60,8 @@ main{flex:1;min-width:0;min-height:0;display:flex}
 .vault-meta span{font-family:Menlo,monospace;font-size:11px;color:var(--mute)}
 .vault-badge{font-family:Menlo,monospace;font-size:10px;font-weight:700;padding:2px 5px;border-radius:4px;background:var(--ink);color:var(--on);flex:none}
 .vault-del{padding:3px 6px;font-size:11px;border-radius:5px;flex:none}
-.rail{width:62px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:10px 6px;gap:8px}
-.rail button{width:50px;padding:8px 4px;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--mute)}
+.rail{width:80px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:10px 6px;gap:6px}
+.rail button{width:68px;padding:8px 4px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--mute)}
 .rail button.on{background:var(--card);border-color:var(--line);color:var(--ink)}
 .canvas-tools{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;box-shadow:0 8px 24px var(--shadow)}
 .canvas-tools button,.canvas-tools select{padding:5px 10px;font-size:12px}
@@ -157,7 +157,7 @@ section:not([hidden]){display:flex;min-height:80vh}
   </div>
   <div class="right">
     <span class="pill-stat" id="opfs-stat" title="Local browser OPFS storage">OPFS: 0 MB</span>
-    <div class="seg" id="themes" title="Theme mode"><button data-m="">System</button><button data-m="light">Light</button><button data-m="dark">Dark</button></div>
+    <div class="seg" id="themes" title="Theme mode"><button data-m="" title="System theme" aria-label="System theme">🖥️</button><button data-m="light" title="Light theme" aria-label="Light theme">☀️</button><button data-m="dark" title="Dark theme" aria-label="Dark theme">🌙</button></div>
     <button class="main" id="render">Export MP4</button>
     <claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share>
   </div>
@@ -168,13 +168,13 @@ section:not([hidden]){display:flex;min-height:80vh}
 
 <div class="shell">
 <nav class="rail" aria-label="Tool Rail">
-  <button id="rail-proj" class="on" title="Project Files & OPFS Storage"><span>📁</span><span>Project</span></button>
-  <button id="rail-guide" data-rt="guide" title="Quick Guide"><span>❓</span><span>Guide</span></button>
-  <button id="rail-raw" data-rt="raw" title="Raw Ingest & Compress"><span>📦</span><span>Ingest</span></button>
-  <button id="rail-clip" data-rt="clip" title="Transcript Clipper"><span>📝</span><span>Transcript</span></button>
-  <button id="rail-script" data-rt="script" title="Script & Voiceover"><span>🎙️</span><span>Script</span></button>
-  <button id="rail-edit" data-rt="time" title="Kinetic Editor"><span>🎛️</span><span>Editor</span></button>
-  <button id="rail-tune" data-rt="tune" title="Color & Audio Master"><span>🎨</span><span>Color</span></button>
+  <button id="rail-proj" class="on" title="Project Files & OPFS Storage">Project</button>
+  <button id="rail-guide" data-rt="guide" title="Quick Guide">Guide</button>
+  <button id="rail-raw" data-rt="raw" title="Raw Ingest & Compress">Ingest</button>
+  <button id="rail-clip" data-rt="clip" title="Transcript Clipper">Transcript</button>
+  <button id="rail-script" data-rt="script" title="Script & Voiceover">Script</button>
+  <button id="rail-edit" data-rt="time" title="Kinetic Editor">Editor</button>
+  <button id="rail-tune" data-rt="tune" title="Color & Audio Master">Color</button>
 </nav>
 <aside class="drawer" id="proj-drawer" aria-label="Project Files & Local Storage">
   <div class="drawer-head">
