@@ -539,7 +539,7 @@ async function refreshVault(){
 }
 function refreshComps(){
   const list=$("#comp-list"),title=$("#proj-title");if(!list||!title)return;
-  const saved=store.get("title");if(saved&&saved!=="Open Your Mouth")title.value=saved;
+  const saved=store.get("title");if(saved)title.value=saved;
   title.oninput=()=>{store.set("title",title.value||"Untitled Project");refreshComps()};
   list.replaceChildren(
     el("div",{className:"vault-item active",onclick:()=>go("time")},

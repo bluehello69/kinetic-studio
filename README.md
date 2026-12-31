@@ -6,11 +6,10 @@ A 100% client-side, serverless video & audio editing workbench inspired by Descr
 
 ## Interface & Sidebars Guide
 
-When you open Kinetic Studio, you land directly in the **Editor** workspace (no homepage). An in-app **Guide** tab is also available in the top navigation bar.
+When you open Kinetic Studio, you land directly on the **Guide** page and navigate through the workflow using the **Right Tool Rail**.
 
-### 1. Top Breadcrumb Bar
+### 1. Top Header
 - **Project Title** (`Kinetic Studio / Untitled Project`): Click to rename your active project.
-- **View Switcher (Left-to-Right Workflow):** `Guide` · `Ingest` · `Transcript` · `Script & VO` · `Editor` · `Color & Mix`.
 - **OPFS Storage Meter:** Shows total local browser storage used by your project files.
 - **Theme & Export:** Toggle `System / Light / Dark` or click **Export MP4** to render your timeline.
 
