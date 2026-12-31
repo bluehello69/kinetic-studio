@@ -11,7 +11,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),even=x=>Math.max(2,Math.round(x/2
 let ready=false,tab="time";
 function theme(m){if(m)document.documentElement.dataset.ks=m;else delete document.documentElement.dataset.ks;$$("#themes button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));store.set("theme",m);if(ready&&tab==="time"){drawTrack();draw()}}
 $$("#themes button").forEach(b=>b.onclick=()=>theme(b.dataset.m));theme(store.get("theme")||"");
-function go(t){tab=t;$$("main>section").forEach(s=>s.hidden=s.id!=="s-"+t);$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$$(".rail button[data-rt]").forEach(b=>b.classList.toggle("on",b.dataset.rt===t));
+function go(t){tab=t;$$("main>section").forEach(s=>s.hidden=s.id!=="s-"+t);$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$$(".rail button[data-rt]").forEach(b=>b.classList.toggle("on",b.dataset.rt===t));if($("#proj-drawer")&&t==="guide")$("#proj-drawer").hidden=false;
   if(t!=="time")pause();if(t!=="clip")$("#v1").pause();if(t!=="tune")$("#v2").pause();if(t==="time"){drawTrack();draw()}if(t==="script")summary()}
 $$("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.t));
 
@@ -585,8 +585,17 @@ $("#vault-q")?.addEventListener("input",refreshVault);
 $("#ct-play")?.addEventListener("click",()=>$("#play").click());
 $("#ct-replay")?.addEventListener("click",()=>$("#replay").click());
 $("#ct-align")?.addEventListener("click",()=>$("#align").click());
-$("#ct-files")?.addEventListener("click",()=>{$("#proj-drawer").hidden=!$("#proj-drawer").hidden;$("#rail-proj").classList.toggle("on",!$("#proj-drawer").hidden)});
-$("#rail-proj")?.addEventListener("click",()=>{$("#proj-drawer").hidden=!$("#proj-drawer").hidden;$("#rail-proj").classList.toggle("on",!$("#proj-drawer").hidden)});
+async function exportVoAudio(box){
+  if(!vo){toast("No voiceover audio loaded yet.");return}
+  await job("Exporting audio (M4A)",async say=>{
+    const b=await audioOut("m4a","audio/mp4",async add=>{await add(vo);say(1)});
+    if(box)result(box,stem(voName||"voiceover")+".m4a",b);
+    else await save(stem(voName||"voiceover")+".m4a",b);
+  });
+}
+$("#script-x-audio")?.addEventListener("click",()=>exportVoAudio(null));
+$("#time-x-audio")?.addEventListener("click",()=>exportVoAudio("#r-time"));
+$("#ct-files")?.addEventListener("click",()=>{$("#proj-drawer").hidden=!$("#proj-drawer").hidden});
 $$(".rail button[data-rt]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.rt)));
 $("#guide-start")?.addEventListener("click",()=>go("raw"));
 

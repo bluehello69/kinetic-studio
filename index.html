@@ -157,8 +157,11 @@ section:not([hidden]){display:flex;min-height:80vh}
   </div>
   <div class="right">
     <span class="pill-stat" id="opfs-stat" title="Local browser OPFS storage">OPFS: 0 MB</span>
-    <div class="seg" id="themes" title="Theme mode"><button data-m="" title="System theme" aria-label="System theme">🖥️</button><button data-m="light" title="Light theme" aria-label="Light theme">☀️</button><button data-m="dark" title="Dark theme" aria-label="Dark theme">🌙</button></div>
-    <button class="main" id="render">Export MP4</button>
+    <div class="seg" id="themes" title="Theme mode">
+      <button data-m="" title="System theme" aria-label="System theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      <button data-m="light" title="Light theme" aria-label="Light theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      <button data-m="dark" title="Dark theme" aria-label="Dark theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
     <claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share>
   </div>
 </header>
@@ -168,8 +171,7 @@ section:not([hidden]){display:flex;min-height:80vh}
 
 <div class="shell">
 <nav class="rail" aria-label="Tool Rail">
-  <button id="rail-proj" class="on" title="Project Files & OPFS Storage">Project</button>
-  <button id="rail-guide" data-rt="guide" title="Quick Guide">Guide</button>
+  <button id="rail-guide" data-rt="guide" class="on" title="Guide & Project Files">Guide</button>
   <button id="rail-raw" data-rt="raw" title="Raw Ingest & Compress">Ingest</button>
   <button id="rail-clip" data-rt="clip" title="Transcript Clipper">Transcript</button>
   <button id="rail-script" data-rt="script" title="Script & Voiceover">Script</button>
@@ -246,13 +248,14 @@ section:not([hidden]){display:flex;min-height:80vh}
       <button id="usevo">Use My Own Recording…</button>
       <small>Your recording is matched to the script. With an empty script, the words are transcribed for you.</small>
       <span style="flex:1"></span>
-      <button class="main" id="gen">Generate VO &amp; Open Timeline</button>
+      <button class="main" id="gen">Generate VO &amp; Open Editor</button>
+      <button id="script-x-audio">Export Audio (M4A)</button>
     </div></aside>
   </div>
 </section>
 
 <section id="s-time">
-  <div class="bar"><button class="main" id="play">Play</button><button id="restart">Restart</button><button id="replay">Replay Beat</button><button id="align" title="Reset every nudge in this beat">Align (⌘J)</button><select id="ratio" style="width:auto" aria-label="Frame shape"><option value="1080x1920">9:16 Vertical</option><option value="1920x1080">16:9 Wide</option><option value="1080x1080">1:1 Square</option></select><span class="mono" style="margin-left:auto" id="clock"></span></div>
+  <div class="bar"><button class="main" id="play">Play</button><button id="restart">Restart</button><button id="replay">Replay Beat</button><button id="align" title="Reset every nudge in this beat">Align (⌘J)</button><select id="ratio" style="width:auto" aria-label="Frame shape"><option value="1080x1920">9:16 Vertical</option><option value="1920x1080">16:9 Wide</option><option value="1080x1080">1:1 Square</option></select><button id="time-x-audio" style="margin-left:auto">Export Audio (M4A)</button><button class="main" id="render">Export MP4</button><span class="mono" id="clock"></span></div>
   <div class="side">
     <div class="stage" id="kstage">
       <canvas id="k" aria-label="Kinetic text preview. Click a word to select it, or drag to move it."></canvas>
@@ -298,8 +301,7 @@ section:not([hidden]){display:flex;min-height:80vh}
       <h2>1. Editor Layout &amp; Sidebars</h2>
       <div class="note"><b>Top Breadcrumb Bar:</b> Rename your active composition on the left, switch editor views in the center, monitor local browser storage (<span class="mono">OPFS</span>), or export your final MP4 on the right.</div>
       <div class="note"><b>Canvas Scene Tools (Under Preview):</b> Use <span class="mono">▶ Play</span>, <span class="mono">↺ Beat</span>, <span class="mono">Align</span>, and <span class="mono">Files</span> right beneath the video canvas—no need to hunt through menus.</div>
-      <div class="note"><b>Left Project Files Drawer (📁 Project):</b> Stores your Compositions and local media files inside browser <b>OPFS</b> (<span class="mono">ks-vault</span>). Drop or click <span class="mono">+ Add Files</span>, search by filename, and click any file to load it into the editor.</div>
-      <div class="note"><b>Left Tool Rail:</b> Vertical quick-switcher for <span class="mono">📁 Project</span> (toggle drawer), <span class="mono">❓ Guide</span>, <span class="mono">📦 Ingest</span>, <span class="mono">📝 Transcript</span>, <span class="mono">🎙️ Script</span>, <span class="mono">🎛️ Editor</span>, and <span class="mono">🎨 Color</span>.</div>
+      <div class="note"><b>Left Tool Rail &amp; Project Drawer:</b> Navigate through <span class="mono">Guide</span>, <span class="mono">Ingest</span>, <span class="mono">Transcript</span>, <span class="mono">Script</span>, <span class="mono">Editor</span>, and <span class="mono">Color</span>. Your Compositions and local <b>OPFS</b> files (<span class="mono">ks-vault</span>) stay accessible in the Project Files drawer.</div>
     </div>
     <div class="panel">
       <h2>2. Everyday Podcast Workflow &amp; Shortcuts</h2>
