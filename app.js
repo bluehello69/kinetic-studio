@@ -361,7 +361,40 @@ new ResizeObserver(()=>draw()).observe($("#kstage"));
 let PX=90;
 function drawTrack(){
   const tr=$("#track"),L=$("#lane").clientWidth||600;PX=Math.max(72,Math.min(160,(L-24)/total));tr.style.width=16+total*PX+"px";
-  const bs=scenes.map((s,i)=>{const e=scenes[i+1]?.s??total,b=el("button",{className:i===cur?"on":"",title:s.words.map(w=>w.t).join(" ")},s.words.map(w=>w.t).join(" "),el("small",{textContent:s.s.toFixed(1)+"s"}));b.style.left=8+s.s*PX+"px";b.style.width=Math.max(14,(e-s.s)*PX-3)+"px";b.onclick=()=>{pause();cur=i;word=0;T=s.s;refresh()};return b});
+  const bs=scenes.map((s,i)=>{
+    const e=scenes[i+1]?.s??total,
+      pull=el("span",{className:"tl-pull",title:"Pull edge to resize text block"}),
+      b=el("button",{className:"tl-blk"+(i===cur?" on":""),title:s.words.map(w=>w.t).join(" ")+" (drag to move, pull right edge to resize)"},s.words.map(w=>w.t).join(" "),el("small",{textContent:s.s.toFixed(1)+"s · "+(e-s.s).toFixed(1)+"s"}),pull);
+    b.style.left=8+s.s*PX+"px";b.style.width=Math.max(18,(e-s.s)*PX-3)+"px";
+    b.onpointerdown=ev=>{
+      ev.stopPropagation();pause();
+      const isPull=ev.target===pull,x0=ev.clientX,s0=s.s,e0=e,tot0=total;
+      let moved=false;
+      const move=m=>{
+        const dx=(m.clientX-x0)/PX;
+        if(Math.abs(m.clientX-x0)>3)moved=true;
+        if(!moved)return;
+        if(isPull){
+          const minDur=0.3,newDur=Math.max(minDur,(e0-s0)+dx),delta=newDur-(e0-s0);
+          for(let j=i+1;j<scenes.length;j++)scenes[j].s=Math.max(0.3*j,scenes[j].s+delta);
+          total=Math.max(0.5,tot0+delta);
+          b.style.width=Math.max(18,newDur*PX-3)+"px";
+          b.querySelector("small").textContent=s.s.toFixed(1)+"s · "+newDur.toFixed(1)+"s";
+        }else if(i>0){
+          const minS=scenes[i-1].s+0.3,maxS=(scenes[i+1]?.s??total)-0.3;
+          s.s=clamp(s0+dx,minS,Math.max(minS,maxS));
+          b.style.left=8+s.s*PX+"px";
+          b.querySelector("small").textContent=s.s.toFixed(1)+"s · "+((scenes[i+1]?.s??total)-s.s).toFixed(1)+"s";
+        }
+      };
+      const up=()=>{
+        removeEventListener("pointermove",move);removeEventListener("pointerup",up);
+        cur=i;word=0;T=s.s;if(moved)keepAll();refresh();
+      };
+      addEventListener("pointermove",move);addEventListener("pointerup",up);
+    };
+    return b;
+  });
   const ww=Math.min(16000,Math.round(total*PX)),wv=el("canvas",{id:"wave",width:ww,height:34}),c=wv.getContext("2d");c.fillStyle=getComputedStyle(document.body).color;
   if(vo){if(!peaks||peaks.length!==ww>>2){const d=vo.getChannelData(0),n=ww>>2;peaks=new Float32Array(n);const st=total*vo.sampleRate/n;for(let i=0;i<n;i++){let m=0;for(let j=i*st|0;j<(i+1)*st&&j<d.length;j+=8)m=Math.max(m,Math.abs(d[j]));peaks[i]=m}}c.globalAlpha=.6;peaks.forEach((p,i)=>{const h=Math.max(1,p*30);c.fillRect(i*4,17-h/2,2.5,h)})}
   else{c.globalAlpha=.7;c.font="13px Inter,sans-serif";c.fillText("No voiceover yet. Make one in stage 3.",10,21)}
@@ -392,8 +425,8 @@ $$("[data-c]").forEach(box=>{
 addEventListener("click",()=>$$(".pal").forEach(p=>p.remove()));
 $("#ratio").onchange=()=>{draw();keepAll()};
 let grab=null;
-K.onpointerdown=e=>{pause();const r=K.getBoundingClientRect(),q=K.width/r.width,x=(e.clientX-r.left)*q,y=(e.clientY-r.top)*q,l=layout(kc,scenes[cur],K.width,K.height),i=l.findIndex(b=>Math.abs(x-b.x)<b.bw/2+8&&Math.abs(y-b.y)<b.h/2);if(i<0)return;word=i;panel();draw();K.setPointerCapture(e.pointerId);const w=scenes[cur].words[i];grab={x,y,q,K:l[i].K,dx:w.dx,dy:w.dy,r}};
-K.onpointermove=e=>{if(!grab)return;const x=(e.clientX-grab.r.left)*grab.q-grab.x,y=(e.clientY-grab.r.top)*grab.q-grab.y;if(Math.hypot(x,y)<5&&!grab.m)return;grab.m=1;edit(w=>{w.dx=grab.dx+x/grab.K;w.dy=grab.dy+y/grab.K})};
+K.onpointerdown=e=>{pause();const r=K.getBoundingClientRect(),q=K.width/r.width,x=(e.clientX-r.left)*q,y=(e.clientY-r.top)*q,l=layout(kc,scenes[cur],K.width,K.height),i=l.findIndex(b=>Math.abs(x-b.x)<b.bw/2+8&&Math.abs(y-b.y)<b.h/2);if(i<0)return;word=i;panel();draw();K.setPointerCapture(e.pointerId);const all=e.shiftKey||e.altKey;grab={x,y,q,K:l[i].K,all,base:scenes[cur].words.map(w=>({dx:w.dx,dy:w.dy})),dx:scenes[cur].words[i].dx,dy:scenes[cur].words[i].dy,r}};
+K.onpointermove=e=>{if(!grab)return;const x=(e.clientX-grab.r.left)*grab.q-grab.x,y=(e.clientY-grab.r.top)*grab.q-grab.y;if(Math.hypot(x,y)<5&&!grab.m)return;grab.m=1;edit((w,s)=>{if(grab.all)s.words.forEach((u,k)=>{u.dx=grab.base[k].dx+x/grab.K;u.dy=grab.base[k].dy+y/grab.K});else{w.dx=grab.dx+x/grab.K;w.dy=grab.dy+y/grab.K}})};
 K.onpointerup=K.onpointercancel=()=>grab=null;
 function play(until){
   if(!scenes.length)return;pause();if(T>=total-.02)T=0;
