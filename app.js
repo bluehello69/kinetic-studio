@@ -558,6 +558,7 @@ $("#rail-edit")?.addEventListener("click",()=>go("time"));
 $("#rail-clip")?.addEventListener("click",()=>go("clip"));
 $("#rail-raw")?.addEventListener("click",()=>go("raw"));
 $("#rail-tune")?.addEventListener("click",()=>go("tune"));
+$("#guide-start")?.addEventListener("click",()=>go("time"));
 
 /* start */
 const old=store.get("work");

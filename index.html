@@ -152,7 +152,7 @@ section:not([hidden]){display:flex;min-height:80vh}
     <input type="text" id="proj-title" value="Open Your Mouth" aria-label="Project Name" title="Rename composition">
   </div>
   <nav class="seg" id="tabs" aria-label="Editor Views">
-    <button data-t="time">Editor</button><button data-t="clip">Transcript</button><button data-t="script">Script &amp; VO</button><button data-t="raw">Ingest</button><button data-t="tune">Color &amp; Mix</button>
+    <button data-t="time">Editor</button><button data-t="clip">Transcript</button><button data-t="script">Script &amp; VO</button><button data-t="raw">Ingest</button><button data-t="tune">Color &amp; Mix</button><button data-t="guide">Guide</button>
   </nav>
   <div class="right">
     <span class="pill-stat" id="opfs-stat" title="Local browser OPFS storage">OPFS: 0 MB</span>
@@ -262,6 +262,31 @@ section:not([hidden]){display:flex;min-height:80vh}
       <div class="row" style="justify-content:center"><button id="t-4s" disabled>4s Quick Preview</button><button class="main" id="t-render" disabled>Render Full Video</button><button id="t-reset">Reset Defaults</button></div>
     </div>
     <div class="panel" id="adj"><div id="r-tune"></div></div>
+  </div>
+</section>
+<section id="s-guide" hidden>
+  <div class="bar"><b>Kinetic Studio — Quick Guide &amp; Sidebar Reference</b><button class="main" id="guide-start" style="margin-left:auto">Open Editor →</button></div>
+  <div class="two">
+    <div class="panel">
+      <h2>1. Editor Layout &amp; Sidebars</h2>
+      <div class="note"><b>Top Breadcrumb Bar:</b> Rename your active composition on the left, switch editor views in the center, monitor local browser storage (<span class="mono">OPFS</span>), or export your final MP4 on the right.</div>
+      <div class="note"><b>Canvas Scene Tools (Under Preview):</b> Use <span class="mono">▶ Play</span>, <span class="mono">↺ Beat</span>, <span class="mono">Align</span>, and <span class="mono">Files</span> right beneath the video canvas—no need to hunt through menus.</div>
+      <div class="note"><b>Right Project Files Drawer (📁 Project):</b> Stores your Compositions and local media files inside browser <b>OPFS</b> (<span class="mono">ks-vault</span>). Drop or click <span class="mono">+ Add Files</span>, search by filename, and click any file to load it into the editor.</div>
+      <div class="note"><b>Far-Right Tool Rail:</b> Vertical quick-switcher for <span class="mono">📁 Project</span> (toggle drawer), <span class="mono">🎛️ Editor</span>, <span class="mono">📝 Script</span>, <span class="mono">📦 Ingest</span>, and <span class="mono">🎨 Color</span>.</div>
+    </div>
+    <div class="panel">
+      <h2>2. Everyday Podcast Workflow &amp; Shortcuts</h2>
+      <div class="note"><b>Step 1 — Ingest (📦):</b> Drop raw Riverside MP4/M4A files to inspect specs, downscale (1080p/720p), or extract M4A audio locally.</div>
+      <div class="note"><b>Step 2 — Transcript (📝):</b> Transcribe locally in-browser (85 MB WASM ASR). Click words to seek, <span class="mono">Shift+Click</span> to select a range and cut filler, or export <span class="mono">.srt</span> / <span class="mono">.xml</span>.</div>
+      <div class="note"><b>Step 3 — Kinetic Editor (🎛️):</b> Style word-by-word captions, drag words on the canvas, switch <span class="mono">9:16</span> / <span class="mono">16:9</span> / <span class="mono">1:1</span>, and render MP4s locally.</div>
+      <div class="note"><b>Step 4 — Color &amp; Mix (🎨):</b> Apply <span class="mono">.cube</span> LUTs, 3-band EQ, compression, and fade-in/out.</div>
+      <div class="specs">
+        <div><span>Play / Pause</span><b class="mono">Space</b></div>
+        <div><span>Align Beat</span><b class="mono">⌘J / Ctrl+J</b></div>
+        <div><span>Range Select</span><b class="mono">Shift + Click</b></div>
+        <div><span>Undo Cut</span><b class="mono">⌘Z / Ctrl+Z</b></div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
