@@ -11,7 +11,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),even=x=>Math.max(2,Math.round(x/2
 let ready=false,tab="time";
 function theme(m){if(m)document.documentElement.dataset.ks=m;else delete document.documentElement.dataset.ks;$$("#themes button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));store.set("theme",m);if(ready&&tab==="time"){drawTrack();draw()}}
 $$("#themes button").forEach(b=>b.onclick=()=>theme(b.dataset.m));theme(store.get("theme")||"");
-function go(t){tab=t;$$("main>section").forEach(s=>s.hidden=s.id!=="s-"+t);$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+function go(t){tab=t;$$("main>section").forEach(s=>s.hidden=s.id!=="s-"+t);$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$$(".rail button[data-rt]").forEach(b=>b.classList.toggle("on",b.dataset.rt===t));
   if(t!=="time")pause();if(t!=="clip")$("#v1").pause();if(t!=="tune")$("#v2").pause();if(t==="time"){drawTrack();draw()}if(t==="script")summary()}
 $$("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.t));
 
@@ -539,12 +539,12 @@ async function refreshVault(){
 }
 function refreshComps(){
   const list=$("#comp-list"),title=$("#proj-title");if(!list||!title)return;
-  const saved=store.get("title");if(saved)title.value=saved;
-  title.oninput=()=>{store.set("title",title.value||"Open Your Mouth");refreshComps()};
+  const saved=store.get("title");if(saved&&saved!=="Open Your Mouth")title.value=saved;
+  title.oninput=()=>{store.set("title",title.value||"Untitled Project");refreshComps()};
   list.replaceChildren(
     el("div",{className:"vault-item active",onclick:()=>go("time")},
       el("span",{className:"vault-badge",textContent:"COMP"}),
-      el("div",{className:"vault-meta"},el("b",{textContent:title.value||"Open Your Mouth"}),el("span",{textContent:scenes.length+" scenes · "+tc(total)}))
+      el("div",{className:"vault-meta"},el("b",{textContent:title.value||"Untitled Project"}),el("span",{textContent:scenes.length+" scenes · "+tc(total)}))
     )
   );
 }
@@ -554,17 +554,14 @@ $("#ct-replay")?.addEventListener("click",()=>$("#replay").click());
 $("#ct-align")?.addEventListener("click",()=>$("#align").click());
 $("#ct-files")?.addEventListener("click",()=>{$("#proj-drawer").hidden=!$("#proj-drawer").hidden;$("#rail-proj").classList.toggle("on",!$("#proj-drawer").hidden)});
 $("#rail-proj")?.addEventListener("click",()=>{$("#proj-drawer").hidden=!$("#proj-drawer").hidden;$("#rail-proj").classList.toggle("on",!$("#proj-drawer").hidden)});
-$("#rail-edit")?.addEventListener("click",()=>go("time"));
-$("#rail-clip")?.addEventListener("click",()=>go("clip"));
-$("#rail-raw")?.addEventListener("click",()=>go("raw"));
-$("#rail-tune")?.addEventListener("click",()=>go("tune"));
-$("#guide-start")?.addEventListener("click",()=>go("time"));
+$$(".rail button[data-rt]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.rt)));
+$("#guide-start")?.addEventListener("click",()=>go("raw"));
 
 /* start */
 const old=store.get("work");
 if(old?.scenes?.length&&old.scenes[0].words?.length){scenes=old.scenes;total=old.total;$("#script").value=old.script;$("#ratio").value=old.ratio}
 else{$("#script").value=DEMO;const d=tokens(DEMO);let g=-1,i=0;d.forEach((w,k)=>{if(!k||d[k-1].end){g++;i=0}w.s=g*2+i++*.32;w.e=w.s+.3});build(d,6)}
 if(!MB)toast("The video library did not load. Reload the page.");
-ready=true;go("time");refresh();refreshComps();refreshVault();document.fonts?.ready.then(()=>draw());
+ready=true;go("guide");refresh();refreshComps();refreshVault();document.fonts?.ready.then(()=>draw());
 window.KS={openMedia,get W(){return W},get scenes(){return scenes},setCut};
 }

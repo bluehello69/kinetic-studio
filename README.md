@@ -9,8 +9,8 @@ A 100% client-side, serverless video & audio editing workbench inspired by Descr
 When you open Kinetic Studio, you land directly in the **Editor** workspace (no homepage). An in-app **Guide** tab is also available in the top navigation bar.
 
 ### 1. Top Breadcrumb Bar
-- **Project / Composition Title** (`Kinetic Studio / Open Your Mouth`): Click to rename your active composition.
-- **View Switcher:** `Editor` · `Transcript` · `Script & VO` · `Ingest` · `Color & Mix` · `Guide`.
+- **Project Title** (`Kinetic Studio / Untitled Project`): Click to rename your active project.
+- **View Switcher (Left-to-Right Workflow):** `Guide` · `Ingest` · `Transcript` · `Script & VO` · `Editor` · `Color & Mix`.
 - **OPFS Storage Meter:** Shows total local browser storage used by your project files.
 - **Theme & Export:** Toggle `System / Light / Dark` or click **Export MP4** to render your timeline.
 
@@ -24,9 +24,9 @@ When you open Kinetic Studio, you land directly in the **Editor** workspace (no 
 
 ### 4. Far-Right Vertical Tool Rail
 - `📁 Project` — Toggle the Project Files & OPFS drawer.
-- `🎛️ Editor` — Jump to the Kinetic Canvas & Timeline.
-- `📝 Script` — Open the Transcript Clipper (word-level cutting + `.srt` / `.xml` export).
 - `📦 Ingest` — Open Raw Ingest (compress MP4 or extract M4A audio).
+- `📝 Transcript` — Open the Transcript Clipper (word-level cutting + `.srt` / `.xml` export).
+- `🎛️ Editor` — Jump to the Kinetic Canvas & Timeline.
 - `🎨 Color` — Open Color & Mix (`.cube` LUTs, 3-band EQ, compressor, fades).
 
 ---
