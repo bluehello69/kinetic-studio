@@ -93,6 +93,7 @@ async function openMedia(f){
   ["#r-raw","#r-clip","#r-tune"].forEach(r=>$(r).replaceChildren());
   $("#words").replaceChildren(el("small",{textContent:m.aok?"Click Transcribe to get the words. The first time, it loads an 85 MB speech engine.":"This file has no audio that can be read."}));
   estimate();
+  vaultSave(f);
 }
 $$("[data-pick]").forEach(b=>b.onclick=()=>$("#file").click());
 $("#file").onchange=e=>{const f=e.target.files[0];e.target.value="";openMedia(f)};
@@ -501,11 +502,68 @@ addEventListener("keydown",e=>{
   else if(e.key===" "&&!/^(BUTTON|VIDEO)$/.test(e.target.tagName)){e.preventDefault();if(tab==="time")$("#play").click();if(tab==="tune"&&M?.v)$("#t-play").click();if(tab==="clip"&&M)$("#v1").paused?$("#v1").play():$("#v1").pause()}
 });
 
+/* Descript-style Project Files (OPFS Vault) & Tool Rail */
+async function vaultDir(){const d=await dir();return d.getDirectoryHandle("ks-vault",{create:true})}
+async function vaultSave(f){
+  if(!f||!f.name)return;
+  try{
+    const vd=await vaultDir();
+    const h=await vd.getFileHandle(f.name,{create:true});
+    const w=await h.createWritable();
+    await w.write(f);await w.close();
+    refreshVault();
+  }catch{}
+}
+async function refreshVault(){
+  const list=$("#vault-list"),stat=$("#opfs-stat"),q=($("#vault-q")?.value||"").trim().toLowerCase();
+  if(!list)return;
+  try{
+    const vd=await vaultDir(),items=[];let totalBytes=0;
+    for await(const [name,h] of vd.entries()){
+      if(h.kind!=="file")continue;
+      const f=await h.getFile();totalBytes+=f.size;
+      if(!q||name.toLowerCase().includes(q))items.push({name,f});
+    }
+    if(stat)stat.textContent="OPFS: "+mb(totalBytes);
+    if(!items.length){list.replaceChildren(el("small",{textContent:q?"No matching files in OPFS.":"Drop or add video/audio files to store them locally in OPFS."}));return}
+    items.sort((a,b)=>a.name.localeCompare(b.name));
+    list.replaceChildren(...items.map(({name,f})=>{
+      const ext=(name.split(".").pop()||"FILE").toUpperCase();
+      return el("div",{className:"vault-item"+(M?.name===name?" active":""),onclick:()=>openMedia(f)},
+        el("span",{className:"vault-badge",textContent:ext}),
+        el("div",{className:"vault-meta"},el("b",{textContent:name,title:name}),el("span",{textContent:mb(f.size)})),
+        el("button",{className:"vault-del",textContent:"✕",title:"Remove from OPFS",onclick:async e=>{e.stopPropagation();await vd.removeEntry(name).catch(()=>{});refreshVault()}})
+      );
+    }));
+  }catch{if(stat)stat.textContent="OPFS: N/A"}
+}
+function refreshComps(){
+  const list=$("#comp-list"),title=$("#proj-title");if(!list||!title)return;
+  const saved=store.get("title");if(saved)title.value=saved;
+  title.oninput=()=>{store.set("title",title.value||"Open Your Mouth");refreshComps()};
+  list.replaceChildren(
+    el("div",{className:"vault-item active",onclick:()=>go("time")},
+      el("span",{className:"vault-badge",textContent:"COMP"}),
+      el("div",{className:"vault-meta"},el("b",{textContent:title.value||"Open Your Mouth"}),el("span",{textContent:scenes.length+" scenes · "+tc(total)}))
+    )
+  );
+}
+$("#vault-q")?.addEventListener("input",refreshVault);
+$("#ct-play")?.addEventListener("click",()=>$("#play").click());
+$("#ct-replay")?.addEventListener("click",()=>$("#replay").click());
+$("#ct-align")?.addEventListener("click",()=>$("#align").click());
+$("#ct-files")?.addEventListener("click",()=>{$("#proj-drawer").hidden=!$("#proj-drawer").hidden;$("#rail-proj").classList.toggle("on",!$("#proj-drawer").hidden)});
+$("#rail-proj")?.addEventListener("click",()=>{$("#proj-drawer").hidden=!$("#proj-drawer").hidden;$("#rail-proj").classList.toggle("on",!$("#proj-drawer").hidden)});
+$("#rail-edit")?.addEventListener("click",()=>go("time"));
+$("#rail-clip")?.addEventListener("click",()=>go("clip"));
+$("#rail-raw")?.addEventListener("click",()=>go("raw"));
+$("#rail-tune")?.addEventListener("click",()=>go("tune"));
+
 /* start */
 const old=store.get("work");
 if(old?.scenes?.length&&old.scenes[0].words?.length){scenes=old.scenes;total=old.total;$("#script").value=old.script;$("#ratio").value=old.ratio}
 else{$("#script").value=DEMO;const d=tokens(DEMO);let g=-1,i=0;d.forEach((w,k)=>{if(!k||d[k-1].end){g++;i=0}w.s=g*2+i++*.32;w.e=w.s+.3});build(d,6)}
 if(!MB)toast("The video library did not load. Reload the page.");
-ready=true;go("time");refresh();document.fonts?.ready.then(()=>draw());
+ready=true;go("time");refresh();refreshComps();refreshVault();document.fonts?.ready.then(()=>draw());
 window.KS={openMedia,get W(){return W},get scenes(){return scenes},setCut};
 }
